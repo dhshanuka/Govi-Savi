@@ -1,0 +1,77 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id               String        @id @default(uuid())
+  email            String        @unique
+  name             String
+  password         String        // Hashed password
+  role             String        // "FARMER" | "BUYER"
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  
+  // Farmer specific details
+  nic              String?       // National Identity Card
+  region           String?       // e.g., "Badulla", "Jaffna", "North-Central"
+  cooperative      String?       // Farming cooperative name
+  phone            String?
+  isVerified       Boolean       @default(false)
+  
+  // Buyer specific details
+  orgName          String?       // Organization name
+  orgType          String?       // "Hotel" | "Exporter" | "Restaurant" | "Other"
+  address          String?
+  
+  // Relations
+  listings         CropListing[] @relation("FarmerListings")
+  bids             Bid[]         @relation("BuyerBids")
+}
+
+model CropListing {
+  id                  String     @id @default(uuid())
+  farmerId            String
+  farmer              User       @relation("FarmerListings", fields: [farmerId], references: [id], onDelete: Cascade)
+  cropName            String     // e.g., "Ceylon Cinnamon", "Red Lady Papaya", "Specialty Mango"
+  variety             String?    // Specific variety
+  quantity            Float      // In kilograms
+  minPricePerKg       Float      // In LKR
+  expectedHarvestDate DateTime
+  description         String
+  region              String     // "Badulla", "Jaffna", "North-Central", etc.
+  status              String     // "ACTIVE" | "CONTRACTED" | "COMPLETED"
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  
+  bids                Bid[]      @relation("ListingBids")
+}
+
+model Bid {
+  id                  String      @id @default(uuid())
+  listingId           String
+  listing             CropListing @relation("ListingBids", fields: [listingId], references: [id], onDelete: Cascade)
+  buyerId             String
+  buyer               User        @relation("BuyerBids", fields: [buyerId], references: [id], onDelete: Cascade)
+  offeredPricePerKg   Float
+  quantity            Float
+  deliveryTerms       String
+  status              String      // "PENDING" | "ACCEPTED" | "REJECTED"
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  
+  delivery            Delivery?
+}
+
+model Delivery {
+  id                  String     @id @default(uuid())
+  bidId               String     @unique
+  bid                 Bid        @relation(fields: [bidId], references: [id], onDelete: Cascade)
+  status              String     // "PREPARING" | "SHIPPED" | "DELIVERED"
+  trackingLogs        String     // JSON-serialized array of tracking events
+  updatedAt           DateTime   @updatedAt
+}
