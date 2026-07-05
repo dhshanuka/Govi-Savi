@@ -89,42 +89,34 @@ function RegisterForm() {
   };
 
   return (
-    <div className="flex-center animate-fade" style={{ minHeight: 'calc(100vh - 120px)', padding: '3rem 1.5rem' }}>
-      <div className="premium-card" style={{ width: '100%', maxWidth: '520px', padding: '2.5rem 2rem' }}>
-        {/* Logo */}
-        <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-          <div style={{ background: 'var(--secondary-bg)', width: '55px', height: '55px', borderRadius: '50%', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.75rem auto' }}>
+    <div className="flex-center auth-page animate-fade">
+      <div className="premium-card auth-card auth-card-wide">
+        <div className="auth-header" style={{ marginBottom: '1.5rem' }}>
+          <div className="icon-circle" style={{ width: 55, height: 55 }}>
             <Sprout size={28} />
           </div>
-          <h2 style={{ fontSize: '1.6rem', color: 'var(--dark)' }}>Create Govi-Savi Account</h2>
-          <p style={{ fontSize: '0.85rem', color: 'var(--muted)', marginTop: '0.25rem' }}>
-            Join our fair-trade agricultural contract portal
-          </p>
+          <h2>Create Govi-Savi Account</h2>
+          <p>Join our fair-trade agricultural contract portal</p>
         </div>
 
-        {/* Role Tab Selector */}
-        <div style={{ display: 'flex', background: '#f1f5f9', padding: '4px', borderRadius: 'var(--radius-md)', marginBottom: '1.5rem' }}>
+        <div className="role-tabs">
           <button
             type="button"
-            style={{ flex: 1, padding: '0.6rem', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', backgroundColor: role === 'FARMER' ? 'white' : 'transparent', color: role === 'FARMER' ? 'var(--primary-hover)' : 'var(--muted)', boxShadow: role === 'FARMER' ? 'var(--shadow-sm)' : 'none', transition: 'var(--transition-fast)' }}
+            className={`role-tab ${role === 'FARMER' ? 'role-tab-active' : ''}`}
             onClick={() => setRole('FARMER')}
           >
             I am a Farmer
           </button>
           <button
             type="button"
-            style={{ flex: 1, padding: '0.6rem', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', backgroundColor: role === 'BUYER' ? 'white' : 'transparent', color: role === 'BUYER' ? 'var(--primary-hover)' : 'var(--muted)', boxShadow: role === 'BUYER' ? 'white' : 'none', transition: 'var(--transition-fast)' }}
+            className={`role-tab ${role === 'BUYER' ? 'role-tab-active' : ''}`}
             onClick={() => setRole('BUYER')}
           >
             I am a Buyer
           </button>
         </div>
 
-        {error && (
-          <div className="badge badge-error" style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', marginBottom: '1.25rem', display: 'block', fontSize: '0.85rem' }}>
-            {error}
-          </div>
-        )}
+        {error && <div className="alert alert-error">{error}</div>}
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {/* Common Account Fields */}
@@ -141,7 +133,7 @@ function RegisterForm() {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+          <div className="form-grid">
             <div className="form-group">
               <label htmlFor="email">Email Address</label>
               <input
@@ -183,7 +175,7 @@ function RegisterForm() {
 
           {/* Farmer Fields */}
           {role === 'FARMER' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', borderTop: '1px dashed var(--border)', paddingTop: '1.25rem' }}>
+            <div className="form-section">
               <div className="form-group">
                 <label htmlFor="nic" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                   <ShieldCheck size={16} style={{ color: 'var(--primary)' }} />
@@ -198,12 +190,12 @@ function RegisterForm() {
                   onChange={(e) => setNic(e.target.value)}
                   required
                 />
-                <span style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
+                <span className="form-hint">
                   Supports 9 digits + letter (e.g. V) or new 12 digit format.
                 </span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+              <div className="form-grid">
                 <div className="form-group">
                   <label htmlFor="region">Agricultural Region</label>
                   <select
@@ -237,8 +229,8 @@ function RegisterForm() {
 
           {/* Buyer Fields */}
           {role === 'BUYER' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', borderTop: '1px dashed var(--border)', paddingTop: '1.25rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+            <div className="form-section">
+              <div className="form-grid">
                 <div className="form-group">
                   <label htmlFor="orgName">Organization Name</label>
                   <input
@@ -293,9 +285,9 @@ function RegisterForm() {
           </button>
         </form>
 
-        <div style={{ textAlign: 'center', marginTop: '1.75rem', fontSize: '0.85rem', color: 'var(--muted)' }}>
+        <div className="auth-footer">
           Already have an account?{' '}
-          <Link href="/login" style={{ color: 'var(--primary)', fontWeight: 600 }}>
+          <Link href="/login" className="text-link">
             Sign in
           </Link>
         </div>
@@ -307,8 +299,8 @@ function RegisterForm() {
 export default function RegisterPage() {
   return (
     <Suspense fallback={
-      <div className="flex-center" style={{ minHeight: 'calc(100vh - 120px)' }}>
-        <p style={{ color: 'var(--muted)' }}>Loading registration form...</p>
+      <div className="flex-center auth-page loading-state">
+        <p>Loading registration form...</p>
       </div>
     }>
       <RegisterForm />

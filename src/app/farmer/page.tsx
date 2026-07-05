@@ -148,28 +148,20 @@ export default function FarmerDashboard() {
 
   if (loading && listings.length === 0) {
     return (
-      <div className="app-container flex-center" style={{ minHeight: '400px', flexDirection: 'column', gap: '1rem' }}>
-        <RotateCw size={36} className="animate-fade" style={{ animation: 'spin 1.5s linear infinite' }} />
+      <div className="app-container flex-center loading-state">
+        <RotateCw size={36} className="spinner" />
         <p>Loading dashboard metrics...</p>
-        <style jsx global>{`
-          @keyframes spin {
-            to { transform: rotate(360deg); }
-          }
-        `}</style>
       </div>
     );
   }
 
   return (
-    <div className="app-container animate-fade" style={{ padding: '2rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-      {/* Header Info */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-        <div>
-          <span className="badge badge-success" style={{ marginBottom: '0.5rem' }}>FARMER PROFILE</span>
-          <h1 style={{ fontSize: '2rem' }}>Cooperative Dashboard</h1>
-          <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
-            Manage listings, accept pre-harvest contract offers, and update shipment logs.
-          </p>
+    <div className="app-container page-content animate-fade">
+      <div className="page-header-row">
+        <div className="page-header">
+          <span className="badge badge-success">FARMER PROFILE</span>
+          <h1>Cooperative Dashboard</h1>
+          <p>Manage listings, accept pre-harvest contract offers, and update shipment logs.</p>
         </div>
         <Link href="/farmer/listings/new" className="btn btn-primary">
           <PlusCircle size={18} />
@@ -177,50 +169,47 @@ export default function FarmerDashboard() {
         </Link>
       </div>
 
-      {/* Stats Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
-        <div className="premium-card" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <div style={{ background: 'var(--secondary-bg)', padding: '0.75rem', borderRadius: '12px', color: 'var(--primary)' }}>
+      <div className="stats-row">
+        <div className="premium-card dashboard-stat">
+          <div className="dashboard-stat-icon">
             <Sprout size={24} />
           </div>
           <div>
-            <h4 style={{ color: 'var(--muted)', fontSize: '0.85rem', fontWeight: 500 }}>Active Harvests</h4>
-            <span style={{ fontSize: '1.75rem', fontWeight: 700 }}>{activeListings}</span>
+            <h4 className="dashboard-stat-label">Active Harvests</h4>
+            <span className="dashboard-stat-value">{activeListings}</span>
           </div>
         </div>
 
-        <div className="premium-card" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <div style={{ background: 'var(--secondary-bg)', padding: '0.75rem', borderRadius: '12px', color: 'var(--primary)' }}>
+        <div className="premium-card dashboard-stat">
+          <div className="dashboard-stat-icon">
             <Handshake size={24} />
           </div>
           <div>
-            <h4 style={{ color: 'var(--muted)', fontSize: '0.85rem', fontWeight: 500 }}>Active Contracts</h4>
-            <span style={{ fontSize: '1.75rem', fontWeight: 700 }}>{contracts.filter(c => c.status !== 'DELIVERED').length}</span>
+            <h4 className="dashboard-stat-label">Active Contracts</h4>
+            <span className="dashboard-stat-value">{contracts.filter(c => c.status !== 'DELIVERED').length}</span>
           </div>
         </div>
 
-        <div className="premium-card" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <div style={{ background: 'var(--secondary-bg)', padding: '0.75rem', borderRadius: '12px', color: 'var(--primary)' }}>
+        <div className="premium-card dashboard-stat">
+          <div className="dashboard-stat-icon">
             <TrendingUp size={24} />
           </div>
           <div>
-            <h4 style={{ color: 'var(--muted)', fontSize: '0.85rem', fontWeight: 500 }}>Projected Value</h4>
-            <span style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--primary)' }}>
+            <h4 className="dashboard-stat-label">Projected Value</h4>
+            <span className="dashboard-stat-value" style={{ fontSize: '1.5rem', color: 'var(--primary)' }}>
               LKR {projectedEarnings.toLocaleString()}
             </span>
           </div>
         </div>
       </div>
 
-      {/* Main Content Area */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '2rem' }}>
-        {/* Listings Section */}
+      <div className="two-col-layout">
         <div>
-          <h2 style={{ fontSize: '1.4rem', marginBottom: '1rem', borderBottom: '2px solid var(--border)', paddingBottom: '0.5rem' }}>My Crop Listings</h2>
+          <h2 className="section-heading">My Crop Listings</h2>
           {listings.length === 0 ? (
-            <div className="premium-card" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-              <Sprout size={48} style={{ color: 'var(--muted-light)', marginBottom: '1rem' }} />
-              <p style={{ color: 'var(--muted)', marginBottom: '1rem' }}>You haven\'t posted any harvests yet.</p>
+            <div className="premium-card empty-state" style={{ padding: '3rem 1rem' }}>
+              <Sprout size={48} />
+              <p style={{ marginBottom: '1rem' }}>You haven&apos;t posted any harvests yet.</p>
               <Link href="/farmer/listings/new" className="btn btn-primary" style={{ display: 'inline-flex' }}>
                 Post Your First Harvest
               </Link>
@@ -243,10 +232,10 @@ export default function FarmerDashboard() {
 
         {/* Deliveries & Tracking Management Section */}
         <div>
-          <h2 style={{ fontSize: '1.4rem', marginBottom: '1rem', borderBottom: '2px solid var(--border)', paddingBottom: '0.5rem' }}>Active Deliveries</h2>
+          <h2 className="section-heading">Active Deliveries</h2>
           {contracts.length === 0 ? (
-            <div className="premium-card" style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--muted)' }}>
-              <Truck size={48} style={{ color: 'var(--muted-light)', marginBottom: '1rem' }} />
+            <div className="premium-card empty-state" style={{ padding: '3rem 1rem' }}>
+              <Truck size={48} />
               <p>No active contracts under delivery tracking yet. Accept a buyer bid to begin shipping.</p>
             </div>
           ) : (

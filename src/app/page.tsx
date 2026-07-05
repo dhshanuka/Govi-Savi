@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { Sprout, ShieldCheck, HeartHandshake, LineChart, Globe, Map } from 'lucide-react';
+import { Sprout, ShieldCheck, HeartHandshake, LineChart, Globe, Map, ArrowRight } from 'lucide-react';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import { redirect } from 'next/navigation';
+import PreHarvestLedger from '@/components/PreHarvestLedger';
 
 export default async function Home() {
   const session = await getServerSession(authOptions);
@@ -14,142 +15,161 @@ export default async function Home() {
       redirect('/buyer');
     }
   }
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '4rem', paddingBottom: '5rem' }} className="animate-fade">
-      {/* Hero Section */}
-      <section style={{
-        background: 'linear-gradient(135deg, rgba(236, 253, 245, 0.8) 0%, rgba(204, 251, 241, 0.4) 100%)',
-        padding: '5rem 0 6rem 0',
-        borderBottom: '1px solid var(--border)',
-        position: 'relative',
-        overflow: 'hidden'
-      }}>
-        {/* Subtle decorative circles */}
-        <div style={{ position: 'absolute', top: '-10%', right: '-10%', width: '400px', height: '400px', borderRadius: '50%', background: 'rgba(16, 185, 129, 0.04)', zIndex: 0 }} />
-        <div style={{ position: 'absolute', bottom: '-20%', left: '-10%', width: '500px', height: '500px', borderRadius: '50%', background: 'rgba(5, 150, 105, 0.03)', zIndex: 0 }} />
 
-        <div className="app-container" style={{ position: 'relative', zIndex: 1, textAlign: 'center', maxWidth: '800px' }}>
-          <span className="badge badge-success" style={{ marginBottom: '1.5rem', padding: '0.4rem 1rem', fontSize: '0.85rem' }}>
-            Empowering Smallholder Farmers & Premium Buyers
+  return (
+    <div className="page-section animate-fade" style={{ gap: '5rem', paddingBottom: '6rem' }}>
+      {/* Premium Hero Section */}
+      <section className="hero-section" style={{ padding: '6rem 0 4rem 0', position: 'relative', overflow: 'hidden' }}>
+        <div className="app-container hero-content" style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem', maxWidth: '850px' }}>
+          <span className="badge hero-badge" style={{ background: 'var(--secondary-bg)', color: 'var(--secondary)', border: '1px solid rgba(44, 106, 79, 0.15)', padding: '0.4rem 1rem', fontSize: '0.8rem', letterSpacing: '0.03em' }}>
+            Empowering Smallholder Cooperatives &amp; Premium Exporters
           </span>
-          <h1 style={{ fontSize: '3.5rem', fontWeight: 800, color: 'var(--dark)', letterSpacing: '-1px', marginBottom: '1.5rem', lineHeight: '1.15' }}>
-            Direct-to-Retail Agri-Contracting in Sri Lanka
+          <h1 className="hero-title" style={{ fontSize: '3.5rem', lineHeight: '1.15', fontWeight: '800', letterSpacing: '-0.02em', color: 'var(--dark)' }}>
+            Bridging Sri Lanka&apos;s <span style={{ color: 'var(--primary)' }}>Fertile Soil</span> directly to Buyers
           </h1>
-          <p style={{ fontSize: '1.2rem', color: 'var(--muted)', lineHeight: '1.6', marginBottom: '2.5rem' }}>
-            Bypassing middleman price fragmentation. Govi-Savi connects organic cooperatives across all 9 provinces of Sri Lanka directly to exporters, restaurants, and boutique resorts under transparent, fair-trade pre-harvest contracts.
+          <p className="hero-subtitle" style={{ fontSize: '1.15rem', color: 'var(--muted)', lineHeight: '1.65', maxWidth: '720px', margin: '0 auto' }}>
+            Bypassing middleman fragmentation. Govi-Savi connects organic spice, fruit, and tea cooperatives across all 9 provinces of Sri Lanka directly to global exporters, premium restaurants, and boutique resorts under transparent, pre-harvest contracts.
           </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <Link href="/register?role=FARMER" className="btn btn-primary" style={{ fontSize: '1rem', padding: '0.9rem 2rem' }}>
+          <div className="hero-actions" style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
+            <Link href="/register?role=FARMER" className="btn btn-primary" style={{ padding: '0.85rem 2rem' }}>
               Register as Farmer
             </Link>
-            <Link href="/register?role=BUYER" className="btn btn-secondary" style={{ fontSize: '1rem', padding: '0.9rem 2rem' }}>
+            <Link href="/register?role=BUYER" className="btn btn-outline" style={{ padding: '0.85rem 2rem', background: '#ffffff', border: '1px solid var(--border)' }}>
               Register as Buyer
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
+      {/* Signature Pre-Harvest Ledger Section */}
       <section className="app-container">
-        <h2 style={{ textAlign: 'center', fontSize: '2rem', marginBottom: '2.5rem' }}>Marketplace Impact at a Glance</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
-          <div className="premium-card" style={{ textAlign: 'center', padding: '2rem 1.5rem' }}>
-            <div style={{ background: 'var(--secondary-bg)', width: '50px', height: '50px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto', color: 'var(--primary)' }} className="flex-center">
+        <PreHarvestLedger />
+      </section>
+
+      {/* Impact Stats Grid */}
+      <section className="app-container">
+        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+          <h2 style={{ fontSize: '2.25rem', marginBottom: '0.5rem', color: 'var(--dark)' }}>Market Impact at a Glance</h2>
+          <p style={{ color: 'var(--muted)', fontSize: '0.95rem' }}>Direct transactions without intermediary commission cuts.</p>
+        </div>
+        
+        <div className="stats-grid">
+          <div className="premium-card stat-card" style={{ borderTop: '4px solid var(--secondary)' }}>
+            <div className="icon-circle" style={{ background: 'var(--secondary-bg)', color: 'var(--secondary)' }}>
               <Sprout size={24} />
             </div>
-            <h3 style={{ fontSize: '2.2rem', color: 'var(--primary)', marginBottom: '0.5rem' }}>250+</h3>
-            <p style={{ color: 'var(--muted)', fontSize: '0.95rem' }}>Registered Farmers & Coops</p>
+            <h3 style={{ fontSize: '2.5rem', margin: '0.5rem 0 0.25rem 0', fontFamily: 'var(--font-sans)' }}>250+</h3>
+            <p style={{ color: 'var(--muted)', fontSize: '0.9rem', fontWeight: '500' }}>Farming Cooperatives</p>
           </div>
 
-          <div className="premium-card" style={{ textAlign: 'center', padding: '2rem 1.5rem' }}>
-            <div style={{ background: 'var(--secondary-bg)', width: '50px', height: '50px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto', color: 'var(--primary)' }} className="flex-center">
+          <div className="premium-card stat-card" style={{ borderTop: '4px solid var(--primary)' }}>
+            <div className="icon-circle" style={{ background: 'rgba(196, 90, 48, 0.08)', color: 'var(--primary)' }}>
               <Map size={24} />
             </div>
-            <h3 style={{ fontSize: '2.2rem', color: 'var(--primary)', marginBottom: '0.5rem' }}>9</h3>
-            <p style={{ color: 'var(--muted)', fontSize: '0.95rem' }}>Provinces Island-wide</p>
+            <h3 style={{ fontSize: '2.5rem', margin: '0.5rem 0 0.25rem 0', fontFamily: 'var(--font-sans)' }}>9</h3>
+            <p style={{ color: 'var(--muted)', fontSize: '0.9rem', fontWeight: '500' }}>Provinces Island-wide</p>
           </div>
 
-          <div className="premium-card" style={{ textAlign: 'center', padding: '2rem 1.5rem' }}>
-            <div style={{ background: 'var(--secondary-bg)', width: '50px', height: '50px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto', color: 'var(--primary)' }} className="flex-center">
+          <div className="premium-card stat-card" style={{ borderTop: '4px solid var(--secondary)' }}>
+            <div className="icon-circle" style={{ background: 'var(--secondary-bg)', color: 'var(--secondary)' }}>
               <LineChart size={24} />
             </div>
-            <h3 style={{ fontSize: '2.2rem', color: 'var(--primary)', marginBottom: '0.5rem' }}>14,500+</h3>
-            <p style={{ color: 'var(--muted)', fontSize: '0.95rem' }}>kg Produce Contracted</p>
+            <h3 style={{ fontSize: '2.5rem', margin: '0.5rem 0 0.25rem 0', fontFamily: 'var(--font-sans)' }}>14,500+</h3>
+            <p style={{ color: 'var(--muted)', fontSize: '0.9rem', fontWeight: '500' }}>kg Produce Contracted</p>
           </div>
 
-          <div className="premium-card" style={{ textAlign: 'center', padding: '2rem 1.5rem' }}>
-            <div style={{ background: 'var(--secondary-bg)', width: '50px', height: '50px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto', color: 'var(--primary)' }} className="flex-center">
+          <div className="premium-card stat-card" style={{ borderTop: '4px solid var(--primary)' }}>
+            <div className="icon-circle" style={{ background: 'rgba(196, 90, 48, 0.08)', color: 'var(--primary)' }}>
               <HeartHandshake size={24} />
             </div>
-            <h3 style={{ fontSize: '2.2rem', color: 'var(--primary)', marginBottom: '0.5rem' }}>LKR 6.2M</h3>
-            <p style={{ color: 'var(--muted)', fontSize: '0.95rem' }}>Direct Transaction Value</p>
+            <h3 style={{ fontSize: '2.5rem', margin: '0.5rem 0 0.25rem 0', fontFamily: 'var(--font-sans)' }}>LKR 6.2M</h3>
+            <p style={{ color: 'var(--muted)', fontSize: '0.9rem', fontWeight: '500' }}>Direct Farmer Revenue</p>
           </div>
         </div>
       </section>
 
-      {/* Core Benefits */}
-      <section className="app-container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
-        {/* Farmer cooperative details */}
-        <div className="premium-card" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '2.5rem' }}>
-          <div className="badge badge-success">For Farming Cooperatives</div>
-          <h3 style={{ fontSize: '1.5rem', marginTop: '0.5rem' }}>Secured Pre-Purchase Pricing</h3>
-          <p style={{ color: 'var(--muted)', lineHeight: '1.5' }}>
-            Stop worrying about middleman price manipulation during harvest peaks. List your upcoming crops (cinnamon, mangoes, herbs) weeks in advance, receive pre-purchase contract bids from verified buyers, and secure guaranteed income before you harvest.
+      {/* Benefits Split Grid */}
+      <section className="app-container benefits-grid" style={{ gap: '2rem' }}>
+        <div className="premium-card benefit-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', padding: '2.5rem' }}>
+          <span className="badge" style={{ background: 'var(--secondary-bg)', color: 'var(--secondary)', border: '1px solid rgba(44, 106, 79, 0.15)' }}>For Farming Cooperatives</span>
+          <h3 style={{ fontSize: '1.8rem', fontFamily: 'var(--font-serif)', color: 'var(--dark)' }}>Secured Pre-Purchase Pricing</h3>
+          <p style={{ color: 'var(--muted)', lineHeight: '1.6', fontSize: '0.95rem' }}>
+            Eliminate middleman exploitation during harvest peak gluts. List your upcoming crops (cinnamon, mangoes, pepper) weeks in advance, receive competitive pre-purchase contract bids from verified exporters, and secure guaranteed income before reaping the soil.
           </p>
-          <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', color: 'var(--muted)', fontSize: '0.95rem' }}>
-            <li>List crop type, volume, expected harvest date, and minimum pricing threshold.</li>
-            <li>NIC verification creates immediate buyer trust in your cooperative.</li>
-            <li>Receive multiple buyer bids and accept the terms that fit you.</li>
+          <ul className="benefit-list" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingLeft: '1.25rem', fontSize: '0.9rem', color: 'var(--muted)' }}>
+            <li>List expected harvest dates, crop variety, volume, and minimum price threshold.</li>
+            <li>NIC verification creates immediate trust with local and foreign buyers.</li>
+            <li>Receive multiple transparent bids and choose the terms that fit your cooperative.</li>
           </ul>
-          <Link href="/register?role=FARMER" className="btn btn-primary" style={{ marginTop: '1rem', width: 'fit-content' }}>
+          <Link href="/register?role=FARMER" className="btn btn-primary" style={{ marginTop: '1rem', width: 'fit-content', gap: '0.75rem' }}>
             Start Listing Harvests
+            <ArrowRight size={18} />
           </Link>
         </div>
 
-        {/* Buyer boutique details */}
-        <div className="premium-card" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '2.5rem' }}>
-          <div className="badge badge-info">For Exporters & Boutique Retailers</div>
-          <h3 style={{ fontSize: '1.5rem', marginTop: '0.5rem' }}>Traceable, High-Quality Supply</h3>
-          <p style={{ color: 'var(--muted)', lineHeight: '1.5' }}>
-            Secure direct supply of Ceylon\'s finest spices, fruits, and herbs. Trace your produce directly back to the registered farmer cooperative and check their local identity card verification status. Pre-purchase harvests with clear delivery timelines.
+        <div className="premium-card benefit-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', padding: '2.5rem' }}>
+          <span className="badge" style={{ background: 'rgba(196, 90, 48, 0.08)', color: 'var(--primary)', border: '1px solid rgba(196, 90, 48, 0.15)' }}>For Exporters &amp; Retailers</span>
+          <h3 style={{ fontSize: '1.8rem', fontFamily: 'var(--font-serif)', color: 'var(--dark)' }}>Traceable, High-Quality Supply</h3>
+          <p style={{ color: 'var(--muted)', lineHeight: '1.6', fontSize: '0.95rem' }}>
+            Secure direct supply of Ceylon&apos;s finest spices, fruits, and herbs. Trace your produce directly back to the registered farmer cooperative and check their local identity card verification status. Pre-purchase harvests with clear delivery timelines.
           </p>
-          <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', color: 'var(--muted)', fontSize: '0.95rem' }}>
-            <li>Browse regional harvests in real-time from all provinces and districts across Sri Lanka.</li>
+          <ul className="benefit-list" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingLeft: '1.25rem', fontSize: '0.9rem', color: 'var(--muted)' }}>
+            <li>Browse regional harvests in real-time from all provinces across Sri Lanka.</li>
             <li>Place bids specifying bidded prices per kilogram and shipping demands.</li>
             <li>Monitor delivery progression from harvest preparation to shipping tracking.</li>
           </ul>
-          <Link href="/register?role=BUYER" className="btn btn-secondary" style={{ marginTop: '1rem', width: 'fit-content' }}>
+          <Link href="/register?role=BUYER" className="btn btn-secondary" style={{ marginTop: '1rem', width: 'fit-content', gap: '0.75rem', border: '1px solid var(--border)' }}>
             Browse Available Produce
+            <ArrowRight size={18} />
           </Link>
         </div>
       </section>
 
-      {/* Safety & Tracing Feature Banner */}
+      {/* Feature Banner Section */}
       <section className="app-container">
-        <div className="glass-panel" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', padding: '3rem', alignItems: 'center' }}>
+        <div className="glass-panel feature-banner" style={{ border: '1px solid var(--border)', background: 'rgba(255, 255, 255, 0.75)' }}>
           <div>
-            <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>NIC-Verified Traceability & Direct Bidding</h2>
-            <p style={{ color: 'var(--muted)', lineHeight: '1.6', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontSize: '2rem', marginBottom: '1rem', fontFamily: 'var(--font-serif)', color: 'var(--dark)' }}>NIC-Verified Traceability &amp; Direct Bidding</h2>
+            <p style={{ color: 'var(--muted)', lineHeight: 1.6, marginBottom: '1.5rem', fontSize: '0.95rem' }}>
               We authenticate every farmer cooperative using Sri Lankan National Identity Card (NIC) validations. Buyers receive high-quality, unadulterated organic products directly from the soil, complete with regional metadata maps and cooperative group origins.
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', fontWeight: 600 }}>
+            <div className="feature-checklist" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div className="feature-checklist-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <ShieldCheck size={20} style={{ color: 'var(--primary)' }} />
-                <span>Verified National Identity Card Format Check</span>
+                <span style={{ fontWeight: '600', fontSize: '0.9rem', color: 'var(--dark)' }}>Verified National Identity Card Format Check</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', fontWeight: 600 }}>
-                <Globe size={20} style={{ color: 'var(--primary)' }} />
-                <span>Direct Local Delivery Status & Logistics logs</span>
+              <div className="feature-checklist-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <Globe size={20} style={{ color: 'var(--secondary)' }} />
+                <span style={{ fontWeight: '600', fontSize: '0.9rem', color: 'var(--dark)' }}>Direct Local Delivery Status &amp; Logistics logs</span>
               </div>
             </div>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div style={{ background: 'var(--secondary-bg)', padding: '2.5rem', borderRadius: '50%', color: 'var(--primary)' }}>
-              <ShieldCheck size={100} strokeWidth={1.5} />
+          <div className="feature-icon-large">
+            <div>
+              <ShieldCheck size={100} strokeWidth={1.25} style={{ color: 'var(--primary)', opacity: 0.85 }} />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action Section */}
+      <section className="app-container">
+        <div className="cta-banner" style={{ background: 'linear-gradient(135deg, var(--dark) 0%, #15261F 100%)', color: '#ffffff', border: '1px solid rgba(44, 106, 79, 0.2)' }}>
+          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.25rem', marginBottom: '0.75rem' }}>Ready to join the fair-trade network?</h2>
+          <p style={{ opacity: 0.85, maxWidth: '650px', margin: '0 auto 2rem auto', fontSize: '1rem', lineHeight: '1.6' }}>
+            Whether you grow premium spices or export Ceylon tea, Govi-Savi connects you directly — no middlemen, full traceability, transparent contracts.
+          </p>
+          <div className="cta-actions" style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}>
+            <Link href="/register?role=FARMER" className="btn btn-primary" style={{ padding: '0.75rem 2rem' }}>
+              Join as Farmer
+            </Link>
+            <Link href="/register?role=BUYER" className="btn btn-outline" style={{ padding: '0.75rem 2rem', color: '#ffffff', borderColor: 'rgba(255,255,255,0.35)' }}>
+              Join as Buyer
+            </Link>
           </div>
         </div>
       </section>
     </div>
   );
 }
+

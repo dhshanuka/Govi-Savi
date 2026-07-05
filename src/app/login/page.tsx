@@ -60,24 +60,17 @@ function LoginForm() {
   };
 
   return (
-    <div className="flex-center animate-fade" style={{ minHeight: 'calc(100vh - 120px)', padding: '2rem 1.5rem' }}>
-      <div className="premium-card" style={{ width: '100%', maxWidth: '420px', padding: '2.5rem 2rem' }}>
-        {/* Brand Header */}
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <div style={{ background: 'var(--secondary-bg)', width: '55px', height: '55px', borderRadius: '50%', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.75rem auto' }}>
+    <div className="flex-center auth-page animate-fade">
+      <div className="premium-card auth-card">
+        <div className="auth-header">
+          <div className="icon-circle" style={{ width: 55, height: 55 }}>
             <Sprout size={28} />
           </div>
-          <h2 style={{ fontSize: '1.6rem', color: 'var(--dark)' }}>Welcome to Govi-Savi</h2>
-          <p style={{ fontSize: '0.85rem', color: 'var(--muted)', marginTop: '0.25rem' }}>
-            Sign in to access your direct-to-retail portal
-          </p>
+          <h2>Welcome to Govi-Savi</h2>
+          <p>Sign in to access your direct-to-retail portal</p>
         </div>
 
-        {error && (
-          <div className="badge badge-error" style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', marginBottom: '1.25rem', display: 'block', fontSize: '0.85rem' }}>
-            {error}
-          </div>
-        )}
+        {error && <div className="alert alert-error">{error}</div>}
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div className="form-group">
@@ -117,9 +110,9 @@ function LoginForm() {
           </button>
         </form>
 
-        <div style={{ textAlign: 'center', marginTop: '1.75rem', fontSize: '0.85rem', color: 'var(--muted)' }}>
-          Don't have an account?{' '}
-          <Link href="/register" style={{ color: 'var(--primary)', fontWeight: 600 }}>
+        <div className="auth-footer">
+          Don&apos;t have an account?{' '}
+          <Link href="/register" className="text-link">
             Register here
           </Link>
         </div>
@@ -131,8 +124,8 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div className="flex-center" style={{ minHeight: 'calc(100vh - 120px)' }}>
-        <p style={{ color: 'var(--muted)' }}>Loading authentication form...</p>
+      <div className="flex-center auth-page loading-state">
+        <p>Loading authentication form...</p>
       </div>
     }>
       <LoginForm />

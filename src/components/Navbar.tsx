@@ -1,67 +1,103 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
-import { Sprout, LayoutDashboard, PlusCircle, ShoppingBag, FileText, LogOut, LogIn } from 'lucide-react';
+import { useState, type ComponentType } from 'react';
+import {
+  Sprout,
+  LayoutDashboard,
+  PlusCircle,
+  ShoppingBag,
+  FileText,
+  LogOut,
+  LogIn,
+  Menu,
+  X,
+} from 'lucide-react';
+
+function NavLink({
+  href,
+  icon: Icon,
+  label,
+  onClick,
+}: {
+  href: string;
+  icon: ComponentType<{ size?: number }>;
+  label: string;
+  onClick?: () => void;
+}) {
+  const pathname = usePathname();
+  const isActive = pathname === href || pathname.startsWith(`${href}/`);
+
+  return (
+    <Link
+      href={href}
+      className={`nav-link ${isActive ? 'nav-link-active' : ''}`}
+      onClick={onClick}
+    >
+      <Icon size={18} />
+      <span>{label}</span>
+    </Link>
+  );
+}
 
 export default function Navbar() {
   const { data: session } = useSession();
   const user = session?.user;
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="animate-fade">
-      <div className="app-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '70px' }}>
-        {/* Logo */}
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800, fontSize: '1.4rem', color: 'var(--primary)' }}>
+    <header className="animate-fade" style={{ position: 'sticky', top: 0 }}>
+      <div className="app-container navbar-inner">
+        <Link href="/" className="navbar-logo" onClick={closeMenu}>
           <Sprout size={28} strokeWidth={2.5} />
           <span>Govi-Savi</span>
         </Link>
 
-        {/* Navigation Links */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+        <button
+          className="navbar-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        <nav className={`navbar-nav ${menuOpen ? 'navbar-nav-open' : ''}`}>
           {user ? (
             <>
-              {/* Farmer Links */}
               {user.role === 'FARMER' && (
                 <>
-                  <Link href="/farmer" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.95rem', fontWeight: 500 }}>
-                    <LayoutDashboard size={18} />
-                    <span>Dashboard</span>
-                  </Link>
-                  <Link href="/farmer/listings/new" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.95rem', fontWeight: 500 }}>
-                    <PlusCircle size={18} />
-                    <span>Post Harvest</span>
-                  </Link>
+                  <NavLink href="/farmer" icon={LayoutDashboard} label="Dashboard" onClick={closeMenu} />
+                  <NavLink href="/farmer/listings/new" icon={PlusCircle} label="Post Harvest" onClick={closeMenu} />
                 </>
               )}
 
-              {/* Buyer Links */}
               {user.role === 'BUYER' && (
                 <>
-                  <Link href="/buyer" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.95rem', fontWeight: 500 }}>
-                    <ShoppingBag size={18} />
-                    <span>Marketplace</span>
-                  </Link>
-                  <Link href="/buyer/contracts" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.95rem', fontWeight: 500 }}>
-                    <FileText size={18} />
-                    <span>My Contracts</span>
-                  </Link>
+                  <NavLink href="/buyer" icon={ShoppingBag} label="Marketplace" onClick={closeMenu} />
+                  <NavLink href="/buyer/contracts" icon={FileText} label="My Contracts" onClick={closeMenu} />
                 </>
               )}
 
-              {/* User Identity Info */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', borderLeft: '1px solid var(--border)', paddingLeft: '1.5rem', marginLeft: '0.5rem' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                  <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>{user.name}</span>
-                  <span className={`badge ${user.role === 'FARMER' ? 'badge-success' : 'badge-info'}`} style={{ fontSize: '0.65rem', padding: '0.1rem 0.4rem', marginTop: '0.15rem' }}>
+              <div className="navbar-user">
+                <div className="navbar-user-info">
+                  <span className="navbar-user-name">{user.name}</span>
+                  <span
+                    className={`badge ${user.role === 'FARMER' ? 'badge-success' : 'badge-info'}`}
+                    style={{ fontSize: '0.65rem', padding: '0.1rem 0.4rem', marginTop: '0.15rem' }}
+                  >
                     {user.role === 'FARMER' ? 'FARMER' : 'BUYER'}
                   </span>
                 </div>
-                
+
                 <button
                   onClick={() => signOut({ callbackUrl: '/' })}
                   className="btn btn-outline"
-                  style={{ padding: '0.5rem', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                  style={{ padding: '0.5rem', borderRadius: 'var(--radius-md)' }}
                   title="Sign Out"
                 >
                   <LogOut size={16} />
@@ -70,11 +106,16 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link href="/login" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.95rem', fontWeight: 600 }}>
+              <Link href="/login" className="nav-link" onClick={closeMenu}>
                 <LogIn size={18} />
                 <span>Login</span>
               </Link>
-              <Link href="/register" className="btn btn-primary" style={{ padding: '0.5rem 1.2rem', borderRadius: 'var(--radius-md)' }}>
+              <Link
+                href="/register"
+                className="btn btn-primary"
+                style={{ padding: '0.6rem 1.2rem', marginTop: '0.25rem' }}
+                onClick={closeMenu}
+              >
                 Register
               </Link>
             </>

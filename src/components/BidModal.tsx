@@ -44,36 +44,35 @@ export default function BidModal({ listing, onClose, onSubmit }: BidModalProps) 
         deliveryTerms,
       });
       onClose();
-    } catch (err: any) {
-      setError(err.message || 'Failed to submit contract offer.');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Failed to submit contract offer.';
+      setError(message);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(15, 28, 21, 0.6)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }} className="animate-fade">
-      <div className="glass-panel animate-slide" style={{ width: '100%', maxWidth: '500px', padding: '2rem', position: 'relative' }}>
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          style={{ position: 'absolute', top: '1.25rem', right: '1.25rem', background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--muted)' }}
-        >
-          <X size={24} />
+    <div className="modal-overlay animate-fade" onClick={onClose} role="presentation">
+      <div
+        className="glass-panel modal-panel animate-slide"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bid-modal-title"
+      >
+        <button onClick={onClose} className="modal-close" aria-label="Close">
+          <X size={20} />
         </button>
 
-        <h2 style={{ fontSize: '1.5rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--primary)' }}>
+        <h2 id="bid-modal-title" style={{ fontSize: '1.5rem', marginBottom: '0.5rem', color: 'var(--primary)' }}>
           Make Contract Offer
         </h2>
         <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
           Place an offer for <strong>{listing.cropName}</strong> by Farmer <strong>{listing.farmer.name}</strong>.
         </p>
 
-        {error && (
-          <div className="badge badge-error" style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', marginBottom: '1rem', display: 'block', fontSize: '0.85rem' }}>
-            {error}
-          </div>
-        )}
+        {error && <div className="alert alert-error">{error}</div>}
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div className="form-group">
@@ -89,9 +88,7 @@ export default function BidModal({ listing, onClose, onSubmit }: BidModalProps) 
               min={listing.minPricePerKg}
               required
             />
-            <span style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
-              Minimum required: LKR {listing.minPricePerKg}/kg
-            </span>
+            <span className="form-hint">Minimum required: LKR {listing.minPricePerKg}/kg</span>
           </div>
 
           <div className="form-group">
@@ -108,42 +105,28 @@ export default function BidModal({ listing, onClose, onSubmit }: BidModalProps) 
               min={1}
               required
             />
-            <span style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
-              Total available: {listing.quantity} kg
-            </span>
+            <span className="form-hint">Total available: {listing.quantity} kg</span>
           </div>
 
           <div className="form-group">
             <label style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
               <MessageSquare size={16} />
-              Delivery & Contract Terms
+              Delivery &amp; Contract Terms
             </label>
             <textarea
               className="input-field"
               value={deliveryTerms}
               onChange={(e) => setDeliveryTerms(e.target.value)}
               rows={4}
-              style={{ resize: 'vertical', minHeight: '80px' }}
               required
             />
           </div>
 
           <div style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem' }}>
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn btn-outline"
-              style={{ flex: 1 }}
-              disabled={isSubmitting}
-            >
+            <button type="button" onClick={onClose} className="btn btn-outline" style={{ flex: 1 }} disabled={isSubmitting}>
               Cancel
             </button>
-            <button
-              type="submit"
-              className="btn btn-primary"
-              style={{ flex: 1 }}
-              disabled={isSubmitting}
-            >
+            <button type="submit" className="btn btn-primary" style={{ flex: 1 }} disabled={isSubmitting}>
               {isSubmitting ? 'Submitting...' : 'Submit Offer'}
             </button>
           </div>
